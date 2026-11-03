@@ -579,7 +579,7 @@ def create_widgets():
         # widget.Sep(**sep),
 
         # Systray
-        systray(primary),
+        *systray(primary),
         widget.Spacer(length=5),
     ])
     return widgets
@@ -596,18 +596,22 @@ def create_screen(primary=False):
 
 def systray(primary=True):
     if WAYLAND:
-        return StatusNotifier()
+        return [StatusNotifier()]
 
     if primary:
-        return widget.Systray()
+        return [
+            widget.Systray(),
+            StatusNotifier(),
+        ]
 
-    return widget.TextBox(
-        icons["systray"],
-        font="Font Awesome",
-        fontsize=fontsize_large,
-        foreground=theme["magenta"],
-        padding_y=5,
-    )
+    return [
+        widget.TextBox(
+            icons["systray"],
+            font="Font Awesome",
+            fontsize=fontsize_large,
+            foreground=theme["magenta"],
+            padding_y=5,
+    )]
 
 
 def is_laptop():
