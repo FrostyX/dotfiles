@@ -1,5 +1,12 @@
 #!/bin/bash
 
+# Keep the graphical session target active while Qtile is running.
+# Fedora's desktop portal requires this target to open links from Flatpaks.
+systemd-run --user --collect --unit=qtile-graphical-session \
+    --property=BindsTo=graphical-session.target \
+    --property=After=graphical-session.target \
+    /usr/bin/tail --pid="$PPID" -f /dev/null
+
 xsetroot -cursor_name left_ptr
 
 feh --bg-scale ~/git/wallpapers/abstract-2.png
