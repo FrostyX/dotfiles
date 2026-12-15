@@ -37,7 +37,7 @@
           { Cockpit = { href = "#"; }; }
           { Kuma = { href = "https://kuma.abathur.cz"; }; }
           { "Home Assistant" = { href = "http://fizzlebang:8123"; }; }
-          { NAS = { href = "https://192.168.1.187:9443"; }; }
+          { NAS = { href = "https://192.168.1.192:9443"; }; }
         ];
       }
     ];
