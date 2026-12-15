@@ -1,16 +1,16 @@
-{ config, pkgs, ... }: {
-  age.secrets.nextcloud.file = ../secrets/nextcloud.age;
+{ lib, pkgs, ... }: {
+  users.users.nextcloud.group = lib.mkForce "data";
+  services.phpfpm.pools.nextcloud.group = lib.mkForce "data";
 
   services.nextcloud = {
     enable = true;
-    package = pkgs.nextcloud32;
+    package = pkgs.nextcloud33;
     hostName = "localhost";
     home = "/mnt/data1/nextcloud";
     https = false;
     database.createLocally = true;
     config = {
       dbtype = "pgsql";
-      adminpassFile = config.age.secrets.nextcloud.path;
     };
     settings = {
       trusted_domains = [ "localhost" "nextcloud.abathur.cz" ];
