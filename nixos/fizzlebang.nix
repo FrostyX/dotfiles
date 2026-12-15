@@ -49,6 +49,7 @@
     curl
     vim
     lsof
+    ripgrep
   ];
 
   console.keyMap = "cz-qwertz";
