@@ -20,6 +20,7 @@
   #   7878  Radarr
   #   8082  Homepage
   #   8096  Jellyfin
+  #   8123  Home Assistant
   #   8384  Syncthing
   #   8686  Lidarr
   #   8080  Nextcloud (nginx)
@@ -34,6 +35,7 @@
     ./modules/transmission.nix
     ./modules/nextcloud.nix
     ./modules/jellyfin.nix
+    ./modules/homeassistant.nix
     ./modules/uptime-kuma.nix
     ./modules/homepage.nix
     ./modules/cloudflared.nix
