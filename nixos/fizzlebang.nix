@@ -1,5 +1,7 @@
 { config, pkgs, ... }: {
   networking.hostName = "fizzlebang";
+  networking.nameservers = [ "8.8.8.8" "8.8.4.4" ];
+  networking.dhcpcd.extraConfig = "nohook resolv.conf";
 
   age.secrets.frostyx.file = ./secrets/frostyx.age;
 
