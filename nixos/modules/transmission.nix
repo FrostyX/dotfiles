@@ -3,9 +3,11 @@
 
   services.transmission = {
     enable = true;
+    group = "data";
     package = pkgs.transmission_4;
     openFirewall = true;
     settings = {
+      umask = "002";
       download-dir = "/mnt/data1/downloads/done";
       incomplete-dir = "/mnt/data1/downloads/incomplete";
       rpc-authentication-required = true;

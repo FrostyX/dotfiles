@@ -1,6 +1,7 @@
 { config, pkgs, ... }: {
   services.radarr = {
     enable = true;
+    group = "data";
     openFirewall = true;
   };
 
@@ -16,11 +17,13 @@
 
   services.sonarr = {
     enable = true;
+    group = "data";
     openFirewall = true;
   };
 
   services.lidarr = {
     enable = true;
+    group = "data";
     openFirewall = true;
   };
 }
