@@ -1,4 +1,11 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, ... }:
+let
+  catppuccin = pkgs.catppuccin.override { themeList = [ "palette" ]; };
+  palette = builtins.fromJSON (builtins.readFile
+    "${catppuccin}/palette/palette.json");
+  mocha = palette.mocha.colors;
+  base = mocha.base.rgb;
+in {
   services.homepage-dashboard = {
     enable = true;
     openFirewall = true;
@@ -6,12 +13,50 @@
     allowedHosts = "home.abathur.cz";
     settings = {
       title = "Abathur";
-      theme = "light";
-      color = "white";
+      theme = "dark";
+      color = "slate";
       hideVersion = true;
       target = "_self";
     };
+    customCSS = ''
+      /* Catppuccin Mocha */
+      html.dark {
+        --bg-color: ${toString base.r} ${toString base.g} ${toString base.b};
+      }
+
+      #inner_wrapper {
+        background-color: ${mocha.base.hex};
+        color: ${mocha.text.hex};
+      }
+
+      .information-widget-greeting span {
+        color: ${mocha.blue.hex} !important;
+      }
+
+      .services-group h2 {
+        color: ${mocha.mauve.hex} !important;
+      }
+
+      .service-card {
+        background: ${mocha.surface0.hex} !important;
+      }
+
+      .service-card:hover {
+        background: ${mocha.surface1.hex} !important;
+      }
+
+      .service-name {
+        color: ${mocha.text.hex} !important;
+      }
+
+      .service-description {
+        color: ${mocha.subtext1.hex} !important;
+      }
+    '';
     widgets = [
+      {
+        logo.icon = "https://i.imgur.com/vQ9Ltjz.png";
+      }
       {
         greeting = {
           text_size = "4xl";
