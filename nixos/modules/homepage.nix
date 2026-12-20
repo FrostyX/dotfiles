@@ -10,7 +10,7 @@ in {
     enable = true;
     openFirewall = true;
     listenPort = 8082;
-    allowedHosts = "home.abathur.cz";
+    allowedHosts = "home.abathur.cz,abathur.cz";
     settings = {
       title = "Abathur";
       theme = "dark";
