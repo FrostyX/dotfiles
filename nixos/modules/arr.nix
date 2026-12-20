@@ -7,6 +7,7 @@
 
   services.bazarr = {
     enable = true;
+    group = "data";
     openFirewall = true;
   };
 
